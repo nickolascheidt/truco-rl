@@ -114,6 +114,20 @@ python play.py models/truco_final                  # you vs the agent
 python watch.py models/truco_final --opponent heuristic
 ```
 
+## To-do
+
+- [ ] **Opponent pool for self-play**: train against a league of past snapshots plus the fixed
+  bots, instead of only the latest snapshot, to fix the drop after 2.25M steps.
+- [ ] **Reward scale**: make each point worth its share of the game (e.g. 1/24) and keep a
+  separate bonus for winning, so envido and truco weigh what they weigh at the table. Today a
+  2-point envido is worth about 0.02 against ±1 for the game.
+- [ ] **Observation: pending envido type**: when an envido is pending the agent cannot tell an
+  Envido from a Real Envido or a Falta Envido. Add the bet type and its value.
+- [ ] **Observation: who can raise truco**: the agent sees the truco value but not which side
+  holds the right to raise.
+- [ ] **Observation: opponent's sung envido**: after an accepted envido the opponent's score is
+  revealed, which says a lot about their cards. Add it to the observation.
+
 ## License
 
 [MIT](LICENSE)
