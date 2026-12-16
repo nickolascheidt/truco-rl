@@ -113,6 +113,20 @@ python play.py models/truco_final                  # você contra o agente
 python watch.py models/truco_final --opponent heuristic
 ```
 
+## To-do
+
+- [ ] **Pool de oponentes no self-play**: treinar contra uma liga de snapshots antigos mais os
+  bots fixos, e não só contra o último snapshot, para corrigir a queda depois de 2,25M passos.
+- [ ] **Escala da recompensa**: fazer cada ponto valer sua fração da partida (ex.: 1/24) e manter
+  um bônus separado por vencer, para envido e truco pesarem o que pesam na mesa. Hoje um envido
+  de 2 pontos vale cerca de 0,02 contra ±1 da partida.
+- [ ] **Observação: tipo do envido pendente**: com um envido pendente o agente não distingue
+  Envido de Real Envido ou Falta Envido. Adicionar o tipo da aposta e o valor.
+- [ ] **Observação: quem pode aumentar o truco**: o agente vê o valor do truco, mas não qual lado
+  tem o direito de aumentar.
+- [ ] **Observação: envido cantado pelo adversário**: depois de um envido aceito, os pontos do
+  adversário são revelados e dizem muito sobre as cartas dele. Adicionar isso à observação.
+
 ## Licença
 
 [MIT](LICENSE)
